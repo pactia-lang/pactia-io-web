@@ -349,6 +349,10 @@ code {
   color: var(--sky);
 }
 
+.stamp--macro {
+  color: var(--clay);
+}
+
 /* ---------- landing: hero ---------- */
 
 .hero {
