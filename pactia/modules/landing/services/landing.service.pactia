@@ -1,0 +1,107 @@
+import @pactia/kernel;
+import @pactia/static-site;
+
+// Service: LandingService — pactia.io landing page (GET /)
+// Content guided by context/agent-rules.md and context/copy-guidelines.md.
+
+export service LandingService {
+  > Landing page at /. Static HTML with progressive JS enhancements.
+
+  context agent_rules {
+    path: "./context/agent-rules.md",
+    > Rules for AI agents: accessibility, external links, progressive enhancement.
+    > Never invent pages or routes not declared in this spec.
+  }
+
+  context copy_guide {
+    path: "./context/copy-guidelines.md",
+    > Exact headlines, slogans, and body copy for every landing section.
+    > Voice: declarative, developer-first. No hype words.
+  }
+
+  @public
+  @api show_landing {
+    method: GET,
+    path: "/",
+    > Serves index.html. Scrollable single-page layout.
+
+    @surface hero {
+      platform: web,
+      screen: { id: hero },
+      route: { path: "/" },
+      > Headline: "The intent language for the AI era." Archivo, expanded, very large.
+      > Slogan in Newsreader italic: "You write what must stay true. AI writes how it works."
+      > One paragraph on what a .pactia file is. CTAs: Read the overview (filled), Install (#install).
+      > Compile trace below: real fleet.pactia beside real pactiac YAML output.
+      > Pointing at or focusing a source line highlights the IR it produced and names it in the caption.
+      > Caption explains provenance stamps: GUIDANCE for prose, Pactia for tagged facts.
+    }
+
+    @surface problem {
+      platform: web,
+      screen: { id: problem },
+      route: { path: "/#problem" },
+      > Heading: "Every agent session starts cold." Three paragraphs of prose, no card grid.
+    }
+
+    @surface altitudes {
+      platform: web,
+      screen: { id: altitudes },
+      route: { path: "/#altitudes" },
+      > Heading: "Start with sentences. Add tags when you want them enforced."
+      > ARIA tabs 0 / 1 / 2 over the same Fleet product, each with a one-sentence note.
+      > Without JS all three panels show stacked.
+    }
+
+    @surface packages {
+      platform: web,
+      screen: { id: packages },
+      route: { path: "/#packages" },
+      > Heading: "Share intent the way you share code." cargo / crates.io analogy in the aside.
+      > Terminal: pactia add then pactia.lock. Facts: import, context, pactia.lock.
+      > Closing line: "Users fork packages, not the language."
+    }
+
+    @surface not {
+      platform: web,
+      screen: { id: not },
+      route: { path: "/#not" },
+      > Heading: "What Pactia is not." Four statements: not a programming language,
+      > not a prompt format, not a mandate to specify everything, not an LLM in the toolchain.
+    }
+
+    @surface intent_line {
+      platform: web,
+      screen: { id: intent_line },
+      route: { path: "/#intent-line" },
+      > Above-the-line text on paper, then the grey bar labelled "conformance gate",
+      > then below-the-line text on blue, with a NOT_DERIVABLE note.
+    }
+
+    @surface open_source {
+      platform: web,
+      screen: { id: open_source },
+      route: { path: "/#open-source" },
+      > Below the line. Heading: "Our implementation lives down here too."
+      > Four repo rows: spec, pactiac, pactia, vscode-pactia. External links.
+    }
+
+    @surface install {
+      platform: web,
+      screen: { id: install },
+      route: { path: "/#install" },
+      > Terminal: curl -fsSL INSTALL_SCRIPT_URL | bash, pactia init, pactia add, pactia build.
+      > CTAs: Read the overview, Read the spec.
+    }
+  }
+
+  @surface footer {
+    platform: web,
+    screen: { id: footer },
+    route: { path: "/" },
+    > footer.site-footer. Container: copyright + nav.
+    > "pactia-lang contributors · MIT", MIT linked to LICENSE_URL. Sits below the line, on blue.
+    > Footer nav (nav.footer-links): Overview, Docs, Spec, pactiac, GitHub.
+    > Links: internal for overview/docs, external for GitHub repos and license.
+  }
+}

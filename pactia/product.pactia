@@ -1,0 +1,101 @@
+pactia 1.0
+// Product: pactia.io — official website for the Pactia intent language
+// Multi-file workspace: custom @pactia/static-site stack + @pactia/io-theme theme.
+
+import @pactia/kernel;
+import { #static_site } from @pactia/static-site;
+import { #pactia_io_theme } from @pactia/io-theme;
+
+import { landing } from ./modules/landing/landing.module.pactia;
+import { LandingService } from ./modules/landing/services/landing.service.pactia;
+
+import { docs_overview } from ./modules/docs_overview/docs_overview.module.pactia;
+import { DocsOverviewService } from ./modules/docs_overview/services/docs_overview.service.pactia;
+
+import { docs_index } from ./modules/docs_index/docs_index.module.pactia;
+import { DocsIndexService } from ./modules/docs_index/services/docs_index.service.pactia;
+
+product PactiaIo {
+  > Official public website for Pactia. Three pages.
+  > Static HTML and CSS with progressive JS.
+
+  context design_system {
+    path: "./context/design-system.md",
+    > CSS tokens, typography, layout, responsive breakpoints, animation specs.
+    > Pactia syntax highlighting color map. Background grid pattern.
+  }
+
+  context agent_rules {
+    path: "./context/agent-rules.md",
+    > Implementation constraints for AI agents generating this site.
+    > Never invent pages, routes, or product features not declared here.
+  }
+
+  #static_site
+  #pactia_io_theme
+
+  @topology { mode: static_site, }
+
+  @guide {
+    > Static-first shell. Hydrate interactive sections after first paint.
+    > External links open in new tab. Respect prefers-reduced-motion.
+    > Fixed header at 60px, border on scroll. Skip link to main.
+  }
+
+  @actor visitors {
+    role: Anonymous,
+    capabilities: [view_landing, view_docs],
+    > Every page is publicly accessible. No auth gates.
+  }
+
+  @rule no_account_on_landing {
+    > No login, signup, or dashboard entry points.
+  }
+
+  module(landing) {
+    @config site {
+      GITHUB_ORG_URL: {
+        required: true,
+        default: "https://github.com/pactia-lang",
+      },
+      SPEC_REPO_URL: {
+        required: true,
+        default: "https://github.com/pactia-lang/spec",
+      },
+      PACTIAC_REPO_URL: {
+        required: true,
+        default: "https://github.com/pactia-lang/pactiac",
+      },
+      PACTIA_CLI_REPO_URL: {
+        required: true,
+        default: "https://github.com/pactia-lang/pactia",
+      },
+      VSCODE_REPO_URL: {
+        required: true,
+        default: "https://github.com/pactia-lang/vscode-pactia",
+      },
+      INSTALL_SCRIPT_URL: {
+        required: true,
+        default: "https://raw.githubusercontent.com/pactia-lang/pactia/main/scripts/install-pactia.sh",
+      },
+      LICENSE_URL: {
+        required: true,
+        default: "https://opensource.org/licenses/MIT",
+      },
+    }
+
+    model {
+      > No persistent data model on v1. Static HTML only.
+    }
+
+    service(LandingService) {}
+  }
+
+  module(docs_overview) {
+    service(DocsOverviewService) {}
+  }
+
+  module(docs_index) {
+    service(DocsIndexService) {}
+  }
+}

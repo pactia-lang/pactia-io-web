@@ -1,0 +1,10 @@
+[package]
+name = "pactia-io"
+version = "1.0.0"
+kind = "surface"
+
+# The static-site stack and the io-theme live in this repo (stack/).
+[dependencies]
+"@pactia/kernel" = "^1.2"
+"@pactia/static-site" = { path = "stack/static-site" }
+"@pactia/io-theme" = { path = "stack/io-theme" }

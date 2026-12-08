@@ -1,0 +1,24 @@
+import @pactia/kernel;
+import @pactia/static-site;
+
+// Service: DocsIndexService — pactia.io docs listing (GET /docs/index.html)
+
+export service DocsIndexService {
+  > Docs index at /docs/index.html.
+
+  @public
+  @api show_docs_index {
+    method: GET,
+    path: "/docs/index.html",
+    > Serves docs/index.html.
+
+    @surface docs_index_list {
+      platform: web,
+      screen: { id: docs_index_list },
+      route: { path: "/docs/index.html" },
+      > Overview (on this site), then Language spec, Tags and macros, Registry,
+      > Packages, Platform, Compilation, Grammar reference, Editor support (GitHub).
+      > Each row: title, one-line description, and where it lives ("On this site" / "GitHub ↗").
+    }
+  }
+}

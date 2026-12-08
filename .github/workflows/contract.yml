@@ -1,0 +1,20 @@
+name: Contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: contract builds, AGENTS.md is current
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pactia-lang/pactia@v0.6.1
+        with:
+          workspace: pactia
+          render-output: ..

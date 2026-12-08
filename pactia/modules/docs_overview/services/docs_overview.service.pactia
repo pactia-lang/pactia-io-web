@@ -1,0 +1,31 @@
+import @pactia/kernel;
+import @pactia/static-site;
+
+// Service: DocsOverviewService — pactia.io overview article (GET /docs/overview.html)
+
+export service DocsOverviewService {
+  > Overview article at /docs/overview.html.
+
+  @public
+  @api show_docs_overview {
+    method: GET,
+    path: "/docs/overview.html",
+    > Serves docs/overview.html.
+
+    @surface overview_sidebar {
+      platform: web,
+      screen: { id: overview_sidebar },
+      route: { path: "/docs/overview.html" },
+      > Sticky "On this page" TOC, auto-generated from headings, hidden below 64rem.
+      > Active item via scroll-spy. Smooth-scroll with fixed-header offset.
+    }
+
+    @surface overview_content {
+      platform: web,
+      screen: { id: overview_content },
+      route: { path: "/docs/overview.html" },
+      > Main content: Pactia Overview document.
+      > Sections: three altitudes, intent line, packages, architecture, toolchain.
+    }
+  }
+}
