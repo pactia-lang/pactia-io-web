@@ -410,15 +410,15 @@ digest = "sha256:b2c3d4e5f678…"</span></code></pre>
         <section class="band wrap" id="install" aria-labelledby="install-title">
           <div class="band__aside">
             <h2 class="h2" id="install-title">Install.</h2>
-            <p class="aside-note">One script installs both <code>pactia</code> and <code>pactiac</code>.</p>
+            <p class="aside-note">One script installs <code>pactia</code>. The compiler is built in.</p>
           </div>
           <div class="band__main">
             <pre class="code code--term"><code><span class="t-p">$</span> curl -fsSL https://raw.githubusercontent.com/pactia-lang/pactia/main/scripts/install-pactia.sh | bash
-<span class="t-p">$</span> pactia init my-product --name MyProduct
-<span class="t-p">$</span> pactia add @pactia/rust-stack ^1.0
-<span class="t-p">$</span> pactia build -C my-product</code></pre>
+<span class="t-p">$</span> pactia init . --name MyProduct
+<span class="t-p">$</span> pactia render
+<span class="t-o">wrote AGENTS.md</span></code></pre>
             <div class="actions">
-              <a class="btn btn--ink" href="docs/overview.html">Read the overview</a>
+              <a class="btn btn--ink" href="docs/quickstart.html">Quickstart</a>
               <a class="btn" href="https://github.com/pactia-lang/spec" target="_blank" rel="noopener noreferrer">Read the spec<span class="ext" aria-hidden="true">↗</span></a>
             </div>
           </div>

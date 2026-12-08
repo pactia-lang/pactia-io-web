@@ -90,8 +90,8 @@ export service LandingService {
       platform: web,
       screen: { id: install },
       route: { path: "/#install" },
-      > Terminal: curl -fsSL INSTALL_SCRIPT_URL | bash, pactia init, pactia add, pactia build.
-      > CTAs: Read the overview, Read the spec.
+      > Terminal: curl -fsSL INSTALL_SCRIPT_URL | bash, pactia init, pactia render.
+      > One script installs pactia; the compiler is built in. CTAs: Quickstart (filled), Read the spec.
     }
   }
 

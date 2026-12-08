@@ -1,0 +1,25 @@
+import @pactia/kernel;
+import @pactia/static-site;
+
+// Service: DocsQuickstartService — pactia.io quickstart (GET /docs/quickstart.html)
+
+export service DocsQuickstartService {
+  > Quickstart at /docs/quickstart.html.
+
+  @public
+  @api show_quickstart {
+    method: GET,
+    path: "/docs/quickstart.html",
+    > Serves docs/quickstart.html.
+
+    @surface quickstart_steps {
+      platform: web,
+      screen: { id: quickstart_steps },
+      route: { path: "/docs/quickstart.html" },
+      > Five numbered steps, because the order matters: install, write rules, render for the agent,
+      > make a rule enforceable, check it in CI. Then a section for existing codebases (init --from).
+      > Every command and every output shown is copied from a real run of the released pactia.
+      > Pactia examples use code code--pactia tiles so the snippets workflow compiles them.
+    }
+  }
+}

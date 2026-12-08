@@ -45,4 +45,4 @@ jobs:
         env:
           PACTIAC: .ci/pactiac/dist/cli.js
           PACKAGES: .ci/packages
-        run: node scripts/check-snippets.mjs index.html
+        run: node scripts/check-snippets.mjs index.html docs/quickstart.html

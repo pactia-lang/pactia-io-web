@@ -8,7 +8,7 @@ in prose. Entries marked *(from #macro)* come from a package the product imports
 
 ## Product rules
 
-- Official public website for Pactia. Three pages.
+- Official public website for Pactia. Four pages: landing, overview, quickstart, docs index.
 - Static HTML and CSS with progressive JS.
 - Static-site surface stack — HTML, CSS, and JavaScript delivered as flat files. *(from #static_site)*
 - No backend server required. Progressive enhancement: core content is readable without JavaScript; JS hydrates interactivity after first paint. *(from #static_site)*
@@ -106,8 +106,8 @@ in prose. Entries marked *(from #macro)* come from a package the product imports
   - route: { path : /#open-source }
   - bind: service LandingService; endpoint show_landing
 - **@surface** `install`
-  - Terminal: curl -fsSL INSTALL_SCRIPT_URL | bash, pactia init, pactia add, pactia build.
-  - CTAs: Read the overview, Read the spec.
+  - Terminal: curl -fsSL INSTALL_SCRIPT_URL | bash, pactia init, pactia render.
+  - One script installs pactia; the compiler is built in. CTAs: Quickstart (filled), Read the spec.
   - platform: web
   - screen: { id : install }
   - route: { path : /#install }
@@ -135,13 +135,21 @@ in prose. Entries marked *(from #macro)* come from a package the product imports
   - route: { path : /docs/overview.html }
   - bind: service DocsOverviewService; endpoint show_docs_overview
 - **@surface** `docs_index_list`
-  - Overview (on this site), then Language spec, Tags and macros, Registry,
+  - Overview and Quickstart (on this site), then Language spec, Tags and macros, Registry,
   - Packages, Platform, Compilation, Grammar reference, Editor support (GitHub).
   - Each row: title, one-line description, and where it lives ("On this site" / "GitHub ↗").
   - platform: web
   - screen: { id : docs_index_list }
   - route: { path : /docs/index.html }
   - bind: service DocsIndexService; endpoint show_docs_index
+- **@surface** `quickstart_steps`
+  - Five numbered steps, because the order matters: install, write rules, render for the agent, make a rule enforceable, check it in CI. Then a section for existing codebases (init --from).
+  - Every command and every output shown is copied from a real run of the released pactia.
+  - Pactia examples use code code--pactia tiles so the snippets workflow compiles them.
+  - platform: web
+  - screen: { id : quickstart_steps }
+  - route: { path : /docs/quickstart.html }
+  - bind: service DocsQuickstartService; endpoint show_quickstart
 
 ## Module `landing`
 
@@ -183,4 +191,17 @@ in prose. Entries marked *(from #macro)* come from a package the product imports
 - Docs index at /docs/index.html.
 - **Operation `show_docs_index`** — GET /docs/index.html
   - Serves docs/index.html.
+  - Marked: @@public
+
+## Module `docs_quickstart`
+
+- Quickstart at /docs/quickstart.html: zero to an agent following the product's rules in five minutes.
+- Assets: site.css (shared), docs.css, docs.js. Body class: docs-page.
+- Docs nav link carries aria-current="page"; the quickstart is reached from the docs index and the landing install section.
+
+### Service `DocsQuickstartService`
+
+- Quickstart at /docs/quickstart.html.
+- **Operation `show_quickstart`** — GET /docs/quickstart.html
+  - Serves docs/quickstart.html.
   - Marked: @@public
