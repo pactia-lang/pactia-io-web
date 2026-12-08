@@ -22,8 +22,8 @@
     <meta property="og:url" content="https://www.pactia.io/docs/overview" />
     <meta property="og:image" content="https://www.pactia.io/assets/pactia-logo.png" />
     <meta property="og:image:alt" content="Pactia logo" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="682" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
@@ -36,44 +36,41 @@
     <meta name="twitter:image" content="https://www.pactia.io/assets/pactia-logo.png" />
     <meta name="twitter:image:alt" content="Pactia logo" />
 
-    <link rel="icon" href="../assets/pactia-logo.png" type="image/png" />
+    <link rel="icon" href="../assets/pactia-mark.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../assets/pactia-logo.png" type="image/png" />
+    <meta name="theme-color" content="#F2ECC2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../assets/site.css" />
     <link rel="stylesheet" href="../assets/docs.css" />
-    <script src="../assets/site-nav.js"></script>
-    <script src="../assets/docs.js"></script>
+    <script src="../assets/docs.js" defer></script>
   </head>
   <body class="docs-page" data-nav-page="overview">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="container">
-        <a class="brand" data-site-brand href="../index.html">
-          <img
-            class="brand__logo"
-            src="../assets/pactia-logo.png"
-            alt=""
-            height="40"
-          />
-          PACTIA
+      <div class="wrap site-header__row">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../assets/pactia-mark.svg" alt="" width="34" height="32" />
+          <span class="brand__name">Pactia</span>
         </a>
-        <div class="site-header__actions" data-site-header-actions></div>
+        <nav class="site-nav" aria-label="Site">
+          <a href="overview.html" aria-current="page">Overview</a>
+          <a href="index.html">Docs</a>
+          <a href="https://github.com/pactia-lang" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+        </nav>
       </div>
     </header>
 
-    <div class="docs-layout container">
+    <div class="docs-layout wrap">
       <aside class="docs-sidebar" aria-label="On this page">
-        <p class="docs-sidebar__label">&gt; on_this_page</p>
+        <p class="docs-sidebar__label">On this page</p>
         <nav class="docs-toc" id="docs-toc"></nav>
       </aside>
 
       <main id="main" class="docs-main">
-        <p class="label">&gt; documentation / overview</p>
+        <p class="docs-crumb"><a href="index.html">Docs</a> / Overview</p>
         <article class="docs-content" id="docs-content">
 <h1 id="pactia-overview">Pactia Overview</h1>
 <p><strong>Pactia is the intent language for the AI era.</strong> You write what must stay true — in plain prose, structured tags, or both — and share that intent across teams through <strong>versioned packages</strong>. Same <code>.pactia</code> works with any coding agent; the toolchain compiles it once and adapts output per consumer.</p>
