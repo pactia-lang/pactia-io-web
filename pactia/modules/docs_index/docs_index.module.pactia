@@ -1,0 +1,8 @@
+// Module: docs_index — pactia.io documentation index
+
+export module docs_index {
+  > Doc index at /docs/index.html.
+  > Assets: site.css (shared), docs.css, docs.js.
+  > Body class: docs-page. Docs nav link carries aria-current="page".
+  > Lists the overview (on this site) and 8 spec pages (GitHub), located in plain text, no badges.
+}

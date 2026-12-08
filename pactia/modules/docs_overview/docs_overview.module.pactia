@@ -1,0 +1,8 @@
+// Module: docs_overview — pactia.io overview article
+
+export module docs_overview {
+  > Overview article at /docs/overview.html.
+  > Assets: site.css (shared), docs.css, docs.js (TOC builder + scroll-spy).
+  > Body class: docs-page. Overview nav link carries aria-current="page".
+  > Sticky sidebar with auto-generated TOC.
+}

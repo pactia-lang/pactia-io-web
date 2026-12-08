@@ -1,0 +1,26 @@
+pactia 1.0
+// Package: @pactia/static-site — static HTML/CSS/JS surface stack
+// Replaces @pactia/html-css-js. Defines the #static_site product-level
+// macro and surface-level tags for static web delivery.
+
+export def #static_site in product {
+  > Static-site surface stack — HTML, CSS, and JavaScript delivered as flat files.
+  > No backend server required. Progressive enhancement: core content is
+  > readable without JavaScript; JS hydrates interactivity after first paint.
+  > Responsive layout. WCAG 2.1 AA contrast on all text and primary CTAs.
+  > Assets are bundled per-page. External font loading uses preconnect.
+
+  @stack {
+    surface: web,
+    delivery: static,
+    responsive: true,
+  }
+}
+
+export def @page in service {
+  > Declares a page served by this service — static HTML file at a route.
+}
+
+export def @asset in service {
+  > Declares a static asset bundled with this page — CSS, JS, image, font.
+}

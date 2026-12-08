@@ -1,0 +1,10 @@
+// Module: landing — pactia.io home page
+
+export module landing {
+  > Landing page at /. Static HTML with progressive JS enhancements.
+  > Assets: site.css (shared), landing.js (compile trace, altitude tabs, header border).
+  > Scrollable page, split by the intent line:
+  >   above (paper): hero + compile trace, problem, altitudes, packages, not, intent_line;
+  >   the line (conformance gate);
+  >   below (blue): implementation note, open_source, install, footer.
+}

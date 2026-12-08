@@ -1,0 +1,39 @@
+pactia 1.0
+// Package: @pactia/io-theme — pactia.io visual identity and UX patterns
+// Dark theme, JetBrains Mono typography, green accent, responsive layout.
+// Reusable across all pactia.io pages and surfaces.
+
+export def #pactia_io_theme in product {
+  > Apply the pactia.io visual identity, taken from the logo: yellow paper above
+  > the intent line, logo blue below it, code on the logo's dark tile.
+  > WCAG 2.1 AA contrast on all text and primary CTAs.
+
+  @guide design_system {
+    > Light theme. Paper --paper (#f2ecc2), ink --ink (#17171a), secondary --ink-2 (#4b483d).
+    > Below the line: --blue (#518dcc) background with ink text, never white text.
+    > The intent line: one grey bar --bar (#797d80), full width, labelled "conformance gate".
+    > Code tiles: --tile (#161616), radius 18px. Prose in code --butter, tags --sky, strings --clay.
+    > Every colour must trace back to the logo. No new accents.
+    > Type encodes authorship: Archivo for structure, Newsreader for prose
+    >   (including > lines inside code), IBM Plex Mono for machine text.
+    > Sentence case. No uppercase headings, no letter-spaced eyebrow labels.
+    > Layout: --max 1200px, --header-h 60px, bands with a 2px ink top rule,
+    >   heading column 4/12 and content 8/12 above 60rem.
+    > No scroll-reveal animations. Respect prefers-reduced-motion.
+    > Font loading: preconnect to fonts.googleapis.com, crossorigin on fonts.gstatic.com.
+  }
+
+  @guide site_ux {
+    > Site header: sticky, 60px, paper background, hairline border after scrolling 8px.
+    > Skip link: visible on focus, targets main.
+    > Brand: pactia-mark.svg (SVG redraw of the logo) plus "Pactia", links to index.html.
+    > Nav: static HTML in every page: Overview, Docs, GitHub (external). aria-current on the active page.
+    > Links: external targets get rel=noopener noreferrer and open in a new tab.
+    > Footer: pactia-lang contributors, MIT, then Overview, Docs, Spec, pactiac, GitHub.
+
+    > Docs pages: Newsreader body at 19px, Archivo headings, dark code tiles.
+    >   Sticky "On this page" TOC built by docs.js from #docs-content headings.
+    >   Active TOC item via scroll-spy; near page bottom, last heading wins.
+    >   TOC clicks smooth-scroll with header offset and replaceState the hash.
+  }
+}

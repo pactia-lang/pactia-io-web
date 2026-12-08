@@ -1,0 +1,16 @@
+lockVersion = 1
+
+[[package]]
+name = "@pactia/io-theme"
+version = "1.0.0"
+digest = "sha256:c37e729360afa1cc24a88c163baaa38d12df7020fabc7ab7bca2be3f8153155d"
+
+[[package]]
+name = "@pactia/kernel"
+version = "1.2.1"
+digest = "sha256:b1f455e07b197c7c24e3c0f03fd717603b6d77c76e63f690bd2fc46a747c973a"
+
+[[package]]
+name = "@pactia/static-site"
+version = "1.0.0"
+digest = "sha256:1d0699b6f16183e1143e94b28fe6262b03ab4f304efb25e7f86e50b1038fa4aa"
