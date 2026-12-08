@@ -199,7 +199,7 @@ function initHeader() {
   if (!header) return;
 
   const onScroll = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 12);
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
   };
 
   onScroll();
@@ -207,7 +207,6 @@ function initHeader() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initSiteNav();
   initHeader();
   buildToc();
 });
