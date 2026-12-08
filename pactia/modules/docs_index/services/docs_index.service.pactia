@@ -16,7 +16,7 @@ export service DocsIndexService {
       platform: web,
       screen: { id: docs_index_list },
       route: { path: "/docs/index.html" },
-      > Overview (on this site), then Language spec, Tags and macros, Registry,
+      > Overview and Quickstart (on this site), then Language spec, Tags and macros, Registry,
       > Packages, Platform, Compilation, Grammar reference, Editor support (GitHub).
       > Each row: title, one-line description, and where it lives ("On this site" / "GitHub ↗").
     }

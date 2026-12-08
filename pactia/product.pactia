@@ -15,8 +15,11 @@ import { DocsOverviewService } from ./modules/docs_overview/services/docs_overvi
 import { docs_index } from ./modules/docs_index/docs_index.module.pactia;
 import { DocsIndexService } from ./modules/docs_index/services/docs_index.service.pactia;
 
+import { docs_quickstart } from ./modules/docs_quickstart/docs_quickstart.module.pactia;
+import { DocsQuickstartService } from ./modules/docs_quickstart/services/docs_quickstart.service.pactia;
+
 product PactiaIo {
-  > Official public website for Pactia. Three pages.
+  > Official public website for Pactia. Four pages: landing, overview, quickstart, docs index.
   > Static HTML and CSS with progressive JS.
 
   context design_system {
@@ -97,5 +100,9 @@ product PactiaIo {
 
   module(docs_index) {
     service(DocsIndexService) {}
+  }
+
+  module(docs_quickstart) {
+    service(DocsQuickstartService) {}
   }
 }

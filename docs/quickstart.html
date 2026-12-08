@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pactia quickstart: install, write your product's rules, render them for your coding agent and check them in CI."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.pactia.io/docs/quickstart" />
+    <title>Quickstart — Pactia</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pactia" />
+    <meta property="og:title" content="Quickstart — Pactia" />
+    <meta
+      property="og:description"
+      content="Pactia quickstart: install, write your product's rules, render them for your coding agent and check them in CI."
+    />
+    <meta property="og:url" content="https://www.pactia.io/docs/quickstart" />
+    <meta property="og:image" content="https://www.pactia.io/assets/pactia-logo.png" />
+    <meta property="og:image:alt" content="Pactia logo" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="682" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@pactia_lang" />
+    <meta name="twitter:title" content="Quickstart — Pactia" />
+    <meta
+      name="twitter:description"
+      content="Pactia quickstart: install, write your product's rules, render them for your coding agent and check them in CI."
+    />
+    <meta name="twitter:image" content="https://www.pactia.io/assets/pactia-logo.png" />
+    <meta name="twitter:image:alt" content="Pactia logo" />
+
+    <link rel="icon" href="../assets/pactia-mark.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="../assets/pactia-logo.png" type="image/png" />
+    <meta name="theme-color" content="#F2ECC2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/docs.css" />
+    <script src="../assets/docs.js" defer></script>
+  </head>
+  <body class="docs-page" data-nav-page="quickstart">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__row">
+        <a class="brand" href="../index.html">
+          <img class="brand__mark" src="../assets/pactia-mark.svg" alt="" width="34" height="32" />
+          <span class="brand__name">Pactia</span>
+        </a>
+        <nav class="site-nav" aria-label="Site">
+          <a href="overview.html">Overview</a>
+          <a href="index.html" aria-current="page">Docs</a>
+          <a href="https://github.com/pactia-lang" target="_blank" rel="noopener noreferrer">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="docs-layout wrap">
+      <aside class="docs-sidebar" aria-label="On this page">
+        <p class="docs-sidebar__label">On this page</p>
+        <nav class="docs-toc" id="docs-toc"></nav>
+      </aside>
+
+      <main id="main" class="docs-main">
+        <p class="docs-crumb"><a href="index.html">Docs</a> / Quickstart</p>
+        <article class="docs-content" id="docs-content">
+<h1 id="quickstart">Quickstart</h1>
+<p>Five minutes from nothing to a coding agent that follows your product&rsquo;s rules, plus a CI check that fails when the code stops matching them. Every command and output below comes from a real run of <code>pactia</code> 0.6.2.</p>
+
+<h2 id="install">1. Install</h2>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> curl -fsSL https://raw.githubusercontent.com/pactia-lang/pactia/main/scripts/install-pactia.sh | bash
+<span class="t-p">$</span> pactia --version
+<span class="t-o">pactia 0.6.2</span></code></pre>
+<p>Linux and macOS, x64 and arm64. The script puts one binary in <code>~/.local/bin</code>; the compiler is built in. For Windows, download <code>pactia-windows-x64.exe</code> from the <a href="https://github.com/pactia-lang/pactia/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a>.</p>
+
+<h2 id="write">2. Write what must stay true</h2>
+<p>In your repository:</p>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> pactia init . --name Ledger
+<span class="t-o">Initialized &#x27;Ledger&#x27; at /home/you/ledger</span></code></pre>
+<p>Open <code>product.pactia</code> and replace the placeholder lines with your rules. Plain sentences are enough: each <code>&gt;</code> line is one rule.</p>
+<pre class="code code--pactia docs-pre"><code><span class="pactia-tm-keyword">pactia</span> <span class="pactia-tm-number">1.0</span>
+
+<span class="pactia-tm-keyword">product</span> <span class="pactia-tm-type">Ledger</span> <span class="pactia-tm-punct">{</span>
+  <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Money is integer cents. Never use floating point for amounts.</span>
+  <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Every handler returns errors as { &quot;error&quot;: { &quot;code&quot;, &quot;message&quot; } }.</span>
+  <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Never log account numbers or personal data.</span>
+
+  <span class="pactia-tm-keyword">module</span> core <span class="pactia-tm-punct">{</span>
+  <span class="pactia-tm-punct">}</span>
+<span class="pactia-tm-punct">}</span></code></pre>
+
+<h2 id="render">3. Render it for your agent</h2>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> pactia render
+<span class="t-o">wrote AGENTS.md</span></code></pre>
+<p><code>AGENTS.md</code> now holds your rules, ready for any agent that reads it:</p>
+<pre class="code docs-pre" aria-label="AGENTS.md, trimmed"><code># Ledger
+
+## Product rules
+
+- Money is integer cents. Never use floating point for amounts.
+- Every handler returns errors as { &quot;error&quot;: { &quot;code&quot;, &quot;message&quot; } }.
+- Never log account numbers or personal data.</code></pre>
+<p>Other agents read other files. <code>--target</code> takes a comma-separated list:</p>
+<div class="docs-table-wrap"><table class="docs-table">
+<thead><tr><th>Target</th><th>Writes</th></tr></thead>
+<tbody>
+<tr><td><code>agents</code> (default)</td><td><code>AGENTS.md</code></td></tr>
+<tr><td><code>claude</code></td><td><code>CLAUDE.md</code></td></tr>
+<tr><td><code>cursor</code></td><td><code>.cursor/rules/pactia.mdc</code></td></tr>
+<tr><td><code>copilot</code></td><td><code>.github/copilot-instructions.md</code></td></tr>
+<tr><td><code>all</code></td><td>all four</td></tr>
+</tbody></table></div>
+<p>Commit the generated files. Output depends only on the contract, so it changes only when your rules change. For an agent that speaks MCP, <code>pactia mcp</code> serves the same rules as tools instead.</p>
+
+<h2 id="enforce">4. Make a rule enforceable</h2>
+<p>Sentences guide. Tags are facts a machine can check. Add the kernel package, then declare an operation:</p>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> pactia add kernel
+<span class="t-o">updated pactia.lock</span>
+<span class="t-o">installed @pactia/kernel@1.2.1</span>
+<span class="t-o">vendored @pactia/kernel</span>
+<span class="t-o">added @pactia/kernel = &quot;^1.2&quot;</span></code></pre>
+<pre class="code code--pactia docs-pre"><code><span class="pactia-tm-keyword">pactia</span> <span class="pactia-tm-number">1.0</span>
+
+<span class="pactia-tm-keyword">import</span> <span class="pactia-tm-tag">@</span><span class="pactia-tm-path">pactia</span>/kernel;
+
+<span class="pactia-tm-keyword">product</span> <span class="pactia-tm-type">Ledger</span> <span class="pactia-tm-punct">{</span>
+  <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Money is integer cents. Never use floating point for amounts.</span>
+  <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Every handler returns errors as { &quot;error&quot;: { &quot;code&quot;, &quot;message&quot; } }.</span>
+  <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Never log account numbers or personal data.</span>
+
+  <span class="pactia-tm-keyword">module</span> accounts <span class="pactia-tm-punct">{</span>
+    <span class="pactia-tm-keyword">model</span> accounts_model <span class="pactia-tm-punct">{</span>
+      <span class="pactia-tm-tag">@</span><span class="pactia-tm-tag">entity</span> <span class="pactia-tm-type">Balance</span> <span class="pactia-tm-punct">{</span>
+        <span class="pactia-tm-key">account_id</span>: uuid,
+        <span class="pactia-tm-key">cents</span>: int,
+      <span class="pactia-tm-punct">}</span>
+    <span class="pactia-tm-punct">}</span>
+
+    <span class="pactia-tm-keyword">service</span> <span class="pactia-tm-type">AccountService</span> <span class="pactia-tm-punct">{</span>
+      <span class="pactia-tm-tag">@</span><span class="pactia-tm-tag">auth</span> <span class="pactia-tm-punct">{</span> <span class="pactia-tm-key">roles</span>: [<span class="pactia-tm-type">Owner</span>] <span class="pactia-tm-punct">}</span>
+
+      <span class="pactia-tm-tag">@@</span><span class="pactia-tm-tag">output</span> <span class="pactia-tm-type">Balance</span>
+      <span class="pactia-tm-tag">@</span><span class="pactia-tm-tag">api</span> get_balance <span class="pactia-tm-punct">{</span>
+        <span class="pactia-tm-key">method</span>: <span class="pactia-tm-constant">GET</span>,
+        <span class="pactia-tm-key">path</span>: <span class="pactia-tm-string">&quot;</span><span class="pactia-tm-string">/accounts/:id/balance</span><span class="pactia-tm-string">&quot;</span>,
+        <span class="pactia-tm-prose-marker">&gt; </span><span class="pactia-tm-prose">Owners read their own balance only.</span>
+      <span class="pactia-tm-punct">}</span>
+    <span class="pactia-tm-punct">}</span>
+  <span class="pactia-tm-punct">}</span>
+<span class="pactia-tm-punct">}</span></code></pre>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> pactia render
+<span class="t-o">wrote AGENTS.md</span></code></pre>
+<p>The agent now sees the operation as a rule, with its access and its response type:</p>
+<pre class="code docs-pre" aria-label="AGENTS.md, trimmed"><code>### Service `AccountService`
+
+- **Access:** roles Owner
+- **Operation `get_balance`** — GET /accounts/:id/balance
+  - Owners read their own balance only.
+  - Returns `Balance`</code></pre>
+
+<h2 id="ci">5. Check it in CI</h2>
+<p>The <code>pactia-lang/pactia</code> action builds the contract and fails the pull request if <code>AGENTS.md</code> no longer matches it. Give it your service&rsquo;s OpenAPI document and it also checks the implementation:</p>
+<pre class="code docs-pre" aria-label=".github/workflows step"><code>- uses: actions/checkout@v4
+- uses: pactia-lang/pactia@v0.6.2
+  with:
+    openapi: build/openapi.json   # optional
+                                  # relative to the folder with pactia.toml</code></pre>
+<p>When the code drifts, the check says where:</p>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> pactia check --openapi build/openapi.json
+<span class="t-o">error: GET /accounts/:id/balance (get_balance, module accounts, service AccountService): response is Account, contract declares Balance</span>
+<span class="t-o">warning: DELETE /accounts/{accountId}: implemented but not declared in the contract</span>
+<span class="t-o">1 declared operation(s) checked: 1 error(s), 1 warning(s)</span></code></pre>
+<p>Errors fail the build; warnings flag what the contract does not cover yet.</p>
+
+<h2 id="existing">Already have a codebase?</h2>
+<p>Start from what the repository already says:</p>
+<pre class="code code--term docs-pre"><code><span class="t-p">$</span> pactia init contract --from .</code></pre>
+<p><code>--from</code> drafts <code>contract/product.pactia</code>: <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.cursorrules</code> and Cursor rules become prose, and OpenAPI files become operations, entities and enums. It is deterministic and uses no LLM. Read the draft, delete what is wrong, then continue from step 3.</p>
+
+<h2 id="next">Next</h2>
+<ul>
+<li><a href="overview.html">Overview</a>: the three altitudes, packages and the intent line.</li>
+<li><a href="https://github.com/pactia-lang/pactia#readme" target="_blank" rel="noopener noreferrer">pactia README</a>: every command and option.</li>
+<li><a href="https://github.com/pactia-lang/spec" target="_blank" rel="noopener noreferrer">The specification</a>.</li>
+</ul>
+
+        </article>
+      </main>
+    </div>
+
+  </body>
+</html>

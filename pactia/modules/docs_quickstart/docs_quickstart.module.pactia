@@ -1,0 +1,7 @@
+// Module: docs_quickstart — pactia.io quickstart
+
+export module docs_quickstart {
+  > Quickstart at /docs/quickstart.html: zero to an agent following the product's rules in five minutes.
+  > Assets: site.css (shared), docs.css, docs.js. Body class: docs-page.
+  > Docs nav link carries aria-current="page"; the quickstart is reached from the docs index and the landing install section.
+}
